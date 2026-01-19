@@ -1,0 +1,2 @@
+# storage
+Browser storage
