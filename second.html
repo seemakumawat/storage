@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+    <head></head>
+    <body>
+        <h1>Hello</h1>
+        <script>
+            let openrequest=indexedDB.open("db",3);
+
+            openrequest.onsuccess=(e)=>{
+            console.log("Success");
+            const db = e.target.result;
+            const transaction = db.transaction("student", "readwrite");
+            const store = transaction.objectStore("student");
+            store.add({ id:"1",name: "Seema", age:"21",email: "seema@example.com" });
+            transaction.oncomplete = () => console.log("Transaction finished!");
+
+            const gettransaction = db.transaction("student", "readonly");
+            const storedata = gettransaction.objectStore("student");
+            const index = storedata.index("email");
+
+            // Search by the "email" index
+            const getRequest = index.get("seema@example.com");
+            getRequest.onsuccess = () => console.log(getRequest.result); 
+
+};
+
+        
+            openrequest.onupgradeneeded=(e)=>{
+                console.log("Upgraded");
+                let database=e.target.result;
+                let table=database.createObjectStore("student",{keyPath:"id"});
+                table.createIndex("name","name",{unique:false});
+                table.createIndex("age","age",{unique:false});
+                table.createIndex("email","email",{unique:true});
+            }
+            openrequest.onerror=(e)=>{
+                console.log("error",e);
+            }
+        </script>
+    </body>
+</html>

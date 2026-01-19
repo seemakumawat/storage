@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+    <head></head>
+    <body>
+        <script>
+            localStorage.setItem('username', 'Alice');
+            localStorage.setItem('theme', 'dark');
+            console.log(localStorage.getItem("username"))
+
+            sessionStorage.setItem('username', 'Alice');
+            sessionStorage.setItem('theme', 'dark');
+            console.log(sessionStorage.getItem("username"));
+
+            document.cookie="name=seema";
+            console.log(document.cookie);
+        </script>
+    </body>
+</html>
